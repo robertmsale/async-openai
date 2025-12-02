@@ -837,6 +837,11 @@ pub struct CreateChatCompletionRequest {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub store: Option<bool>, // nullable: true, default: false
 
+    /// Whether to store the generated messages on the provider backend. Some providers (e.g., xAI/Grok)
+    /// expect this field to retain conversation state across turns.
+    #[serde(skip_serializing_if = "Option::is_none", rename = "store_messages")]
+    pub store_messages: Option<bool>,
+
     /// If set to true, the model response data will be streamed to the client
     /// as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format).
     /// See the [Streaming section below](https://platform.openai.com/docs/api-reference/chat/streaming)
